@@ -132,10 +132,9 @@ def clone(args): # pylint: disable=too-many-branches, too-many-locals, too-many-
         check=True)
     # Apply changes to gsutil
     run(['git', 'apply'],
-        input=Path(__file__).with_name('gsutil.patch').read_text(encoding=ENCODING),
+        input=Path(__file__).with_name('gsutil.patch').read_bytes(),
         cwd=gsupath,
-        check=True,
-        universal_newlines=True)
+        check=True)
     (gsupath / 'install.flag').write_text('This flag file is dropped by clone.py')
 
     # gn requires full history to be able to generate last_commit_position.h

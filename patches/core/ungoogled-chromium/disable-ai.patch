@@ -1301,3 +1301,14 @@
 -  use_fake_screen_ai = is_msan || is_ubsan || is_ubsan_vptr || is_ubsan_security
 +  use_fake_screen_ai = false
  }
+--- a/chrome/common/chrome_features.cc
++++ b/chrome/common/chrome_features.cc
+@@ -267,7 +267,7 @@ BASE_FEATURE(kGlicActor, base::FEATURE_DISABLED_BY_DEFAULT);
+ #if BUILDFLAG(IS_ANDROID)
+ BASE_FEATURE(kGlicActor, base::FEATURE_DISABLED_BY_DEFAULT);
+ #else
+-BASE_FEATURE(kGlicActor, base::FEATURE_ENABLED_BY_DEFAULT);
++BASE_FEATURE(kGlicActor, base::FEATURE_DISABLED_BY_DEFAULT);
+ #endif
+ 
+ const base::FeatureParam<base::TimeDelta> kGlicActorPageToolTimeout{
